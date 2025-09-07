@@ -13,6 +13,7 @@ class LinkedList {
     this.length = 1;
   }
 
+  // O(1)
   push(value) {
     const newNode = new Node(value);
     if (!this.head) {
@@ -26,6 +27,7 @@ class LinkedList {
     return this;
   }
 
+  // O(n)
   pop() {
     if (!this.head) return undefined;
     let temp = this.head;
@@ -47,11 +49,83 @@ class LinkedList {
 
     return temp;
   }
+
+  // O(1)
+  unshift(value) {
+    const newNode = new Node(value);
+
+    if (!this.head) {
+      this.head = newNode;
+      this.tail = newNode;
+    } else {
+      newNode.next = this.head;
+      this.head = newNode;
+    }
+
+    this.length++;
+    return this;
+  }
+
+  // O(1)
+  shift() {
+    if (!this.head) return undefined;
+    let temp = this.head;
+    this.head = this.head.next;
+    temp.next = null;
+    this.length--;
+
+    if (this.length === 0) {
+      this.tail = null;
+    }
+
+    return temp;
+  }
+
+  // O(n)
+  get(index) {
+    if (index < 0 || index >= this.length) return undefined;
+
+    let temp = this.head;
+    for (let i = 0; i < index; i++) {
+      temp = temp.next;
+    }
+    return temp;
+  }
+
+  // O(n)
+  set(index, value) {
+    let temp = this.get(index);
+
+    if (temp) {
+      temp.value = value;
+      return true;
+    }
+
+    return false;
+  }
+
+  insert(index, value) {
+    if (index === 0) return this.unshift(value);
+    if (index === this.length) return this.push(value);
+    if (index < 0 || index > this.length) return false;
+
+    const newNode = new Node(value);
+    const temp = this.get(index - 1);
+
+    newNode.next = temp.next;
+    temp.next = newNode;
+
+    this.length++;
+
+    return true;
+  }
 }
 
 let myLinkedList = new LinkedList(7);
 myLinkedList.push(4).push(12).push(3);
 
-console.log(myLinkedList);
+console.log(myLinkedList.length);
 
-console.log(myLinkedList.pop());
+myLinkedList.insert(1, 9);
+
+console.log(myLinkedList);

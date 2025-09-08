@@ -119,13 +119,80 @@ class LinkedList {
 
     return true;
   }
+
+  remove(index) {
+    if (index < 0 || index >= this.length) return undefined;
+
+    if (index === 0) return this.shift();
+    if (index === this.length - 1) return this.pop();
+
+    const before = this.get(index - 1);
+    const temp = before.next;
+
+    before.next = temp.next;
+    temp.next = null;
+
+    this.length--;
+
+    return temp;
+  }
+
+  reverse() {
+    let temp = this.head;
+    this.head = this.tail;
+    this.tail = temp;
+    let next = temp.next;
+    let prev = null;
+    for (let i = 0; i < this.length; i++) {
+      next = temp.next;
+      temp.next = prev;
+      prev = temp;
+      temp = next;
+    }
+  }
+
+  printList() {
+    let temp = this.head;
+    while (temp !== null) {
+      console.log(temp.value);
+      temp = temp.next;
+    }
+  }
+
+  getHead() {
+    if (this.head === null) {
+      console.log('Head: null');
+    } else {
+      console.log('Head: ' + this.head.value);
+    }
+  }
+
+  getTail() {
+    if (this.tail === null) {
+      console.log('Tail: null');
+    } else {
+      console.log('Tail: ' + this.tail.value);
+    }
+  }
+
+  getLength() {
+    console.log('Length: ' + this.length);
+  }
+
+  makeEmpty() {
+    this.head = null;
+    this.tail = null;
+    this.length = 0;
+  }
 }
 
-let myLinkedList = new LinkedList(7);
-myLinkedList.push(4).push(12).push(3);
+let myLinkedList = new LinkedList(11);
+myLinkedList.push(3).push(23).push(7);
 
 console.log(myLinkedList.length);
 
-myLinkedList.insert(1, 9);
+myLinkedList.remove(2);
 
 console.log(myLinkedList);
+
+console.log(myLinkedList.length);
